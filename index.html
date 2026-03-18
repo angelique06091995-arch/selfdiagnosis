@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Самодиагностика</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        :root {
+            --primary-blue: #2351A7;
+            --bg-light: #f9fbfd;
+            --text-dark: #2c3e50;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 850px;
+            width: 100%;
+            background: #fff;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-radius: 12px;
+            box-sizing: border-box;
+        }
+
+        h1 { color: var(--primary-blue); font-weight: 600; font-size: 24px; margin-bottom: 25px; }
+        h2 { color: var(--primary-blue); font-weight: 600; font-size: 18px; margin-top: 35px; border-bottom: 2px solid var(--primary-blue); padding-bottom: 8px; }
+        p { font-size: 15px; margin-bottom: 15px; }
+
+        .instruction-box {
+            background: #f0f4f8;
+            padding: 25px;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-bottom: 30px;
+            border-left: 5px solid var(--primary-blue);
+        }
+
+        .question-item { 
+            margin-bottom: 25px; 
+            padding-bottom: 15px; 
+            border-bottom: 1px solid #eee;
+            page-break-inside: avoid;
+        }
+
+        .question-text { font-size: 14px; margin-bottom: 10px; display: block; }
+
+        .scale-options {
+            display: flex;
+            gap: 20px;
+        }
+
+        .scale-label {
+            display: flex;
+            align-items: center;
+            font-size: 13px;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        input[type="radio"] {
+            accent-color: var(--primary-blue);
+            width: 18px;
+            height: 18px;
+        }
+
+        .action-btn {
+            background-color: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 18px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 25px;
+        }
+
+        #diagnostic-form, #results-screen { display: none; }
+
+        .report-cat-name { 
+            background: #f8f9fa; 
+            padding: 10px; 
+            margin-top: 20px; 
+            font-weight: 600; 
+            color: var(--primary-blue); 
+            font-size: 14px;
+            page-break-after: avoid;
+        }
+        
+        .report-row { 
+            display: flex; 
+            justify-content: space-between; 
+            font-size: 12px; 
+            padding: 8px 0; 
+            border-bottom: 1px dashed #ddd;
+            gap: 30px; 
+            padding-right: 20px;
+            page-break-inside: avoid;
+        }
+        
+        .report-row span { flex: 1; }
+        .report-row strong { width: 30px; text-align: right; flex-shrink: 0; }
+        
+        .summary-card { 
+            margin-top: 35px; 
+            padding: 25px; 
+            background: #f4f7fa; 
+            border-radius: 12px;
+            page-break-inside: avoid;
+        }
+        .bar-container { margin: 15px 0; }
+        .bar-text { display: flex; justify-content: space-between; font-weight: 600; font-size: 13px; margin-bottom: 5px; }
+        .bar-outer { height: 10px; background: #dfe6e9; border-radius: 5px; overflow: hidden; }
+        .bar-inner { height: 100%; background: var(--primary-blue); width: 0; transition: width 1s; }
+
+        @media print { .no-pdf { display: none; } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="intro-screen">
+        <h1>Самодиагностика</h1>
+        <p>Давай начнем обучение на курсе «Быстрый старт» с самодиагностики.</p>
+        <p>Это твой шанс взглянуть на себя со стороны, понять, где ты уже силен как руководитель, а где есть пространство для роста.</p>
+        <p>Не переживай, это не тест с правильными или неправильными ответами.</p>
+        <p>Это инструмент, который поможет тебе осознать свои сильные стороны и определить, на чем стоит сосредоточиться в процессе обучения.</p>
+        <p>Все блоки самодиагностики соответствуют темам курса. Результаты помогут тебе сформулировать приоритетные фокусы для развития.</p>
+        <p>А в процессе обучения ты получишь инструменты и знания, которые укрепят твои компетенции и сделают тебя более уверенным и эффективным руководителем.</p>
+        <p>Будь честен с собой — это твой первый шаг к развитию!</p>
+        
+        <div class="instruction-box">
+            <strong>Как это сделать:</strong><br>
+            В каждом блоке самодиагностики оцени свои действия в работе по шкале от 1 до 5, где 1 — никогда, а 5 — всегда. После завершения скачай результат. Удачи! Ты на правильном пути!
+        </div>
+        <button class="action-btn" onclick="startDiagnostic()">Начать диагностику</button>
+    </div>
+
+    <form id="diagnostic-form"></form>
+
+    <div id="results-screen">
+        <div id="printable-content" style="padding: 15px;">
+            <h1>Твой результат</h1>
+            <p>Поздравляю! Ты сделал важный шаг на пути к осознанию своих сильных сторон и направлений роста.</p>
+            
+            <div id="answers-container"></div>
+
+            <div class="summary-card">
+                <h2 style="margin-top:0; border:none;">Итоговый профиль компетенций</h2>
+                <div id="stats-container"></div>
+                <p style="font-size: 13px; margin-top: 20px; font-style: italic;">Используй результаты самодиагностики, чтобы сосредоточиться на тех направлениях, которые наиболее важны для твоего развития и успеха команды.</p>
+            </div>
+        </div>
+        <button class="action-btn no-pdf" onclick="generatePDF()">Скачать результат</button>
+    </div>
+</div>
+
+<script>
+    const diagnosticData = [
+        { title: "Лидерство", items: ["Я организую работу команды для достижения цели: озвучиваю цель и возвращаю команду к ней, распределяю роли в команде, направляю ребят к достижению цели", "Я беру на себя ответственность за результаты командной работы, в том числе неуспешные ", "Коллеги обращаются ко мне за советом, к моему мнению прислушиваются", "Я защищаю интересы команды и добиваюсь ресурсов и информации для нее, даже в условиях жестких ограничений и сложных ситуациях", "Я знаю, как воодушевить и вовлечь свою команду в деятельность и делаю это"] },
+        { title: "Личное планирование", items: ["Я веду ежедневник (в бумажном или электронном виде) и записываю все свои дела ", "Я четко приоретизирую свои задачи", "Я хорошо справляюсь с ситуациями, когда нужно быстро перестроить планы", "В моих планах есть временные слоты под отдых, как длинный (отпуск), так и еженедельные активности и ежедневные перерывы"] },
+        { title: "Целеполагание", items: ["Я знаю цели компании, департамента, своего подразделения", "Я знаю цель своей команды и понимаю, для какой большей цели это необходимо", "Мои цели отSMARTованы: конкретны, измеримы, достижимы, согласованы и привязаны ко времени", "Сотрудники моей команды знают цели департамента, подразделения, команды"] },
+        { title: "Постановка задач и ситуационное руководство", items: ["При постановке задачи сотруднику я обозначаю, как она соотносится с целями отдела, департамента, компании", "Я объясняю сотруднику, зачем ему выполнять задачу, используя его актуальные мотиваторы", "Я обозначаю качественные и количественные критерии результата", "Я определяю и согласовываю с сотрудником срок исполнения задачи", "Я выясняю у сотрудника, хочет он или не хочет выполнять эту задачу", "Для определения уровня знаний, навыков, возможностей по отношению к задаче, задаю вопросы сотруднику (например, “как ты будешь это делать?”)"] },
+        { title: "Контроль", items: ["Я определяю и согласовываю промежуточные точки контроля и результат в них ", "Я придерживаюсь графика контрольных точек", "При отклонении от запланированного результата вместе с сотрудником составляю новый план мероприятий для достижения цели", "По итогу выполнения задачи оцениваю полученный результат по всем критериям: качество, сроки, количество и т.д."] },
+        { title: "Обратная связь", items: ["Регулярно предоставляю обратную связь своим сотрудникам", "Регулярно получаю / запрашиваю обратную связь от своего руководителя", "Соблюдаю баланс положительной и развивающей обратной связи", "Даю обратную связь исключительно по действиям и результатам сотрудника"] },
+        { title: "Диагностика мотиваторов", items: ["Умею определять мотиваторы сотрудников по поведенческим индикаторам", "Использую мотиваторы сотрудников при постановке задач", "Использую мотиваторы сотрудников при предоставлении обратной связи"] },
+        { title: "Подготовка встреч с командой", items: ["При подготовке встречи формулирую цель и результат встречи по SMART", "Я приглашаю только тех участников встречи, присутствие которых необходимо для достижения цели встречи", "Я учитываю все возможные сложности, которые могут повлиять на ход встречи (технические, коммуникативные, личностные, эмоциональные)", "Я заранее прописываю сценарий встречи и тайминг всех этапов", "Я заранее высылаю приглашения в календарь всем участникам встречи"] },
+        { title: "Проведение встреч с командой", items: ["Я озвучиваю цель и результат встречи", "Я придерживаюсь тайминга встречи", "Я даю возможность выступить каждому участнику встречи", "Во время мозговых штурмов я визуализирую все идеи, которые озвучивают участники встречи", "Я подвожу итоги встречи, обозначаю следующий шаг (сроки, результаты, ответственность каждого участника)"] }
+    ];
+
+    function startDiagnostic() {
+        document.getElementById('intro-screen').style.display = 'none';
+        const form = document.getElementById('diagnostic-form');
+        form.style.display = 'block';
+        form.innerHTML = '';
+
+        diagnosticData.forEach((cat, cIdx) => {
+            const section = document.createElement('div');
+            section.innerHTML = `<h2>${cat.title}</h2>`;
+            cat.items.forEach((q, qIdx) => {
+                section.innerHTML += `
+                    <div class="question-item">
+                        <span class="question-text">${q}</span>
+                        <div class="scale-options">
+                            ${[1, 2, 3, 4, 5].map(v => `
+                                <label class="scale-label">
+                                    <input type="radio" name="c${cIdx}q${qIdx}" value="${v}" required> ${v}
+                                </label>
+                            `).join('')}
+                        </div>
+                    </div>`;
+            });
+            form.appendChild(section);
+        });
+        form.innerHTML += `<button class="action-btn" type="submit">Показать результаты</button>`;
+        form.onsubmit = (e) => { e.preventDefault(); showResults(); };
+    }
+
+    function showResults() {
+        document.getElementById('diagnostic-form').style.display = 'none';
+        document.getElementById('results-screen').style.display = 'block';
+        
+        const ansContainer = document.getElementById('answers-container');
+        const statsContainer = document.getElementById('stats-container');
+        ansContainer.innerHTML = '';
+        statsContainer.innerHTML = '';
+
+        diagnosticData.forEach((cat, cIdx) => {
+            let total = 0;
+            ansContainer.innerHTML += `<div class="report-cat-name">${cat.title}</div>`;
+            cat.items.forEach((q, qIdx) => {
+                const val = document.querySelector(`input[name="c${cIdx}q${qIdx}"]:checked`).value;
+                total += parseInt(val);
+                ansContainer.innerHTML += `<div class="report-row"><span>${q}</span><strong>${val}</strong></div>`;
+            });
+            const average = (total / cat.items.length).toFixed(1);
+            statsContainer.innerHTML += `
+                <div class="bar-container">
+                    <div class="bar-text"><span>${cat.title}</span><span>${average} / 5</span></div>
+                    <div class="bar-outer"><div class="bar-inner" style="width:${(average/5)*100}%"></div></div>
+                </div>`;
+        });
+        window.scrollTo(0, 0);
+    }
+
+    function generatePDF() {
+        const element = document.getElementById('printable-content');
+        const opt = {
+            margin: [15, 10, 15, 10],
+            filename: 'Результаты_самодиагностики.pdf',
+            image: { type: 'jpeg', quality: 0.98 },
+            html2canvas: { scale: 2, useCORS: true, scrollY: 0 },
+            jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+            pagebreak: { mode: ['css', 'legacy'] }
+        };
+        html2pdf().set(opt).from(element).save();
+    }
+</script>
+</body>
+</html>
